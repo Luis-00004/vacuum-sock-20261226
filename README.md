@@ -4,6 +4,8 @@
 ![make.fun rank](https://make.fun/badge/u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a/Luis-00004/vacuum-sock-20261226/rank.svg)
 ![make.fun reward](https://make.fun/badge/u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a/Luis-00004/vacuum-sock-20261226/reward.svg)
 
+Bounty: [Wordless Standoff: Robot Vacuum vs. One Stubborn Sock](https://make.fun/bounty/u-luna-dev-wordless-standoff-robot-vacuum-vs-one-3859e46a)
+
 A wordless tug-of-war: one striped sock hauls on the charging cable wrapped
 around a robot vacuum, across a carpet split clean/dirty down the middle.
 No text anywhere in the image — the standoff tells itself.
