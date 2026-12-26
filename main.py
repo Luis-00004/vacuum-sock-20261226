@@ -175,13 +175,15 @@ for _ in range(40):  # a few crumbs near the split on the clean side
 # crisp split edge
 polyline([(512, 566), (470, 1024)], 7, C("f4e3bb"))
 
-# soft shadows
-ellipse(310, 826, 280, 40, CLEAN3)
+# soft shadows (deep pool under the vacuum so it sits heavy on the carpet)
+ellipse(310, 848, 302, 46, C("17554f"))
+ellipse(310, 838, 272, 38, CLEAN3)
 ellipse(790, 800, 190, 32, DIRTY2)
 
 # ---------- the cable (behind both fighters, taut) ----------
 # wrapped loops around the vacuum body drawn later on top; taut span first
-cable_pts = bez((548, 552), (626, 494), (694, 508), 44)
+# nearly straight = under tension, running from the body wrap to the fist
+cable_pts = bez((566, 542), (632, 514), (696, 508), 44)
 polyline([(x, y + 8) for x, y in cable_pts], 24, C("141a20"))
 polyline(cable_pts, 24, INK)
 polyline([(x, y - 6) for x, y in cable_pts], 7, C("4b5a68"))
@@ -189,8 +191,9 @@ polyline([(x, y - 6) for x, y in cable_pts], 7, C("4b5a68"))
 # ---------- ROBOT VACUUM (left, leaning back against the pull) ----------
 # body: big disc seen three-quarter, tilted (front lifted toward sock)
 TILT = -0.10
-ellipse(310, 690, 286, 150, INK, rot=TILT)          # outline
-ellipse(310, 678, 286, 150, C("5d7186"), rot=TILT)  # side wall (height!)
+ellipse(310, 706, 288, 152, INK, rot=TILT)          # outline
+ellipse(310, 694, 288, 152, C("46586c"), rot=TILT)  # thick side wall (height!)
+ellipse(310, 672, 288, 150, C("5d7186"), rot=TILT)  # side-wall mid band
 ellipse(310, 648, 286, 148, VAC2, rot=TILT)
 ellipse(310, 626, 282, 142, VAC, rot=TILT)          # top shell
 ellipse(306, 610, 226, 106, C("f2f6fa"), rot=TILT)  # top deck
@@ -207,6 +210,12 @@ for a in (-0.62, -0.18, 0.26):                      # bumper sensors
     ex = 310 + 284 * math.cos(a); ey = 640 + 146 * math.sin(a)
     circle(ex, ey, 13, TEAL)
     circle(ex - 4, ey - 4, 5, WHITE)
+# ONE FULL LOOP of charging cable wrapped right around the body
+# (back arc passes behind the turret/face; front arc redrawn over the
+# side wall below, so the wrap reads as a complete loop at thumbnail size)
+arc(310, 672, 296, 152, 0, 6.283, 30, INK, rot=TILT)
+arc(310, 672, 296, 152, 0, 6.283, 9, C("4b5a68"), rot=TILT)
+arc(310, 642, 292, 148, 0, 6.283, 19, INK, rot=TILT)
 # lidar turret on top
 ellipse(188, 536, 80, 38, INK)
 ellipse(188, 518, 80, 38, C("39485a"))
@@ -229,10 +238,11 @@ rrect(428, 664, 540, 700, 16, INK)
 for i in range(5):
     x = 446 + i * 22
     thick_line((x, 670), (x, 694), 7, VAC2)
-# cable wrapped twice around the body
-arc(310, 664, 292, 152, -0.4, 3.35, 19, INK, rot=TILT)
-arc(310, 664, 292, 152, -0.4, 3.35, 6, C("4b5a68"), rot=TILT)
-arc(310, 640, 288, 148, 0.15, 3.1, 16, INK, rot=TILT)
+# front half of the wrap redrawn OVER the side wall / bumper hem:
+# together with the back arc above this closes the full loop visibly
+arc(310, 642, 292, 148, -0.15, 3.30, 19, INK, rot=TILT)
+arc(310, 672, 296, 152, -0.15, 3.30, 30, INK, rot=TILT)
+arc(310, 672, 296, 152, -0.15, 3.30, 9, C("4b5a68"), rot=TILT)
 # taut span redrawn IN FRONT so the tug line reads instantly
 polyline(cable_pts, 24, INK)
 polyline([(x, y - 6) for x, y in cable_pts], 7, C("4b5a68"))
@@ -266,25 +276,22 @@ circle(512, 838, 19, CORAL)
 arc(512, 838, 88, 30, 0.2, 1.5, 8, C("ffd166"))
 
 # ---------- THE SOCK (right, leaning away, hauling the cable) ----------
-# hauling arm first, so its root tucks under the leg
-polyline(bez((764, 548), (722, 526), (696, 510), 20), 46, INK)
-polyline(bez((764, 548), (722, 526), (696, 510), 20), 36, SOCK2)
-# outline built as one L-shaped silhouette, tilted right at the top
-# leg: from cuff (top) down to ankle; foot: toe pointing left, dug in.
+# outline built as one L-shaped silhouette, leaning HARD right at the top
+# (body weight thrown back against the cable pull; toe stays dug in left)
 sock_pts = [
-    (768, 232), (912, 204),          # cuff top edge (leaning right)
-    (934, 470),                       # back of leg
-    (946, 632),                       # heel back
+    (802, 222), (946, 194),          # cuff top edge (leaning right)
+    (954, 466),                       # back of leg
+    (956, 632),                       # heel back
     (912, 736), (826, 756),           # heel bottom
     (668, 750),                       # sole
     (606, 720), (598, 660),           # toe tip (left, dug in)
-    (640, 614), (738, 598),           # top of foot / instep
-    (748, 470),                       # front of leg
+    (640, 614), (740, 598),           # top of foot / instep
+    (764, 466),                       # front of leg
 ]
 poly([(x + 7, y + 9) for x, y in sock_pts], INK)     # outline shadow pass
 poly(sock_pts, SOCK)
 # heel patch
-poly([(932, 556), (946, 632), (912, 736), (830, 754), (844, 636), (878, 562)], SOCK2)
+poly([(940, 556), (956, 632), (912, 736), (830, 754), (850, 636), (890, 562)], SOCK2)
 # toe cap
 poly([(640, 614), (664, 630), (690, 672), (690, 712), (668, 750), (626, 744), (602, 714), (598, 676), (612, 640)], CORAL)
 arc(664, 688, 30, 58, -1.25, 1.25, 8, C("c73e2c"))
@@ -293,40 +300,54 @@ stripes = [(252, TEAL), (300, CORAL), (348, AMBER), (396, TEAL)]
 for (yy, col) in stripes:
     # leg edges interpolated: front x ~716..742, back x ~872..902 by height
     t = (yy - 220) / 400
-    fx = 764 - 16 * t; bx = 916 + 20 * t
+    fx = 798 - 34 * t; bx = 942 + 10 * t
     poly([(fx, yy + 16), (bx, yy - 14), (bx, yy + 22), (fx, yy + 52)], col)
 # cuff band
-poly([(768, 232), (912, 204), (920, 264), (776, 294)], CORAL)
+poly([(802, 222), (946, 194), (954, 254), (810, 284)], CORAL)
 for i in range(7):                   # cuff ribs
-    x0 = 790 + i * 18
-    thick_line((x0, 244 - i * 4), (x0 + 4, 282 - i * 4), 6, C("c73e2c"))
+    x0 = 824 + i * 18
+    thick_line((x0, 234 - i * 4), (x0 + 4, 272 - i * 4), 6, C("c73e2c"))
 # determined face on the leg
-circle(822, 478, 17, INK); circle(828, 472, 6, WHITE)
-circle(878, 466, 17, INK); circle(884, 460, 6, WHITE)
-thick_line((798, 446), (844, 462), 13, INK)          # brows angled in
-thick_line((902, 434), (858, 452), 13, INK)
+circle(840, 476, 17, INK); circle(846, 470, 6, WHITE)
+circle(896, 464, 17, INK); circle(902, 458, 6, WHITE)
+thick_line((816, 444), (862, 460), 13, INK)          # brows angled in
+thick_line((920, 432), (876, 450), 13, INK)
 # gritted teeth mouth
-rrect(814, 512, 894, 548, 14, WHITE)
-rrect(814, 512, 894, 548, 14, WHITE)
-polyline([(814, 530), (894, 530)], 6, INK)
+rrect(832, 510, 912, 546, 14, WHITE)
+polyline([(832, 528), (912, 528)], 6, INK)
 for i in range(4):
-    x = 832 + i * 18
-    thick_line((x, 516), (x, 544), 5, INK)
-arc(854, 530, 40, 18, 0, math.pi, 7, INK)
-arc(854, 530, 40, 18, math.pi, 2 * math.pi, 7, INK)
+    x = 850 + i * 18
+    thick_line((x, 514), (x, 542), 5, INK)
+arc(872, 528, 40, 18, 0, math.pi, 7, INK)
+arc(872, 528, 40, 18, math.pi, 2 * math.pi, 7, INK)
 # rosy cheek
-ellipse(792, 516, 20, 13, C("f6a58e"))
-# little arm hauling the cable: fabric arm reaching left, fist on the cable
-poly([(748, 528), (706, 492), (694, 524), (736, 562)], INK)
-poly([(744, 532), (708, 500), (700, 522), (734, 556)], SOCK2)
-circle(694, 508, 38, INK)
-circle(694, 508, 32, SOCK2)
-for a in (2.4, 3.1, 3.8):            # fingers wrapped over cable
-    thick_line((694 + 26 * math.cos(a), 508 + 26 * math.sin(a)),
-               (694 + 44 * math.cos(a), 508 + 44 * math.sin(a)), 15, SOCK2)
-arc(694, 508, 29, 29, 0.3, 2.2, 7, SOCK2)
+ellipse(810, 514, 20, 13, C("f6a58e"))
+# THICK HAULING ARM drawn over the leg front, bowed out to the left,
+# shoulder rooted on the body so arm+fist+body are ONE connected limb
+arm_pts = bez((798, 578), (718, 552), (700, 514), 24)
+polyline(arm_pts, 78, INK)
+polyline(arm_pts, 64, SOCK2)
+polyline([(x, y - 9) for x, y in arm_pts], 36, SOCK)
+circle(796, 576, 40, INK)                            # shoulder mass
+circle(796, 576, 33, SOCK2)
+ellipse(788, 564, 24, 18, SOCK)
+# FIST wrapped around the cable at the end of the thick arm:
+# fist mass first, cable segment across it, then knuckled fingers
+# curled OVER the cable so the grip reads instantly
+circle(696, 510, 44, INK)
+circle(696, 510, 37, SOCK2)
+ellipse(688, 500, 30, 24, SOCK)
+thick_line((652, 516), (736, 504), 26, INK)          # cable through fist
+thick_line((652, 510), (736, 498), 8, C("4b5a68"))
+for (fx_, fy_) in [(668, 492), (690, 486), (712, 488), (730, 496)]:
+    circle(fx_, fy_, 18, INK)                        # finger outline
+    circle(fx_, fy_, 14, SOCK2)                      # knuckle
+    arc(fx_, fy_ + 4, 10, 8, 0.2, 2.9, 5, C("d9b77c"))  # knuckle crease
+circle(706, 536, 19, INK)                            # thumb under cable
+circle(706, 536, 15, SOCK2)
+arc(706, 540, 10, 8, 3.3, 6.0, 5, C("d9b77c"))
 # sweat drops off the sock
-for (x, y, s) in [(928, 300, 14), (958, 392, 11), (690, 300, 12)]:
+for (x, y, s) in [(972, 288, 14), (984, 392, 11), (706, 296, 12)]:
     poly([(x, y - s * 1.7), (x + s, y + s * 0.6), (x - s, y + s * 0.6)], C("5ec8e6"))
     circle(x, y + s * 0.45, s * 0.92, C("5ec8e6"))
 # dug-in toe scuffs + dust at the sock's foot
@@ -336,7 +357,7 @@ for i in range(3):
     arc(640, 768, 66 + i * 26, 22 + i * 8, 2.7, 3.6, 7, DIRTY3)
 
 # taut-cable vibration ticks at the midpoint
-for (x, y) in [(592, 440), (628, 432), (556, 454)]:
+for (x, y) in [(596, 472), (632, 464), (562, 486)]:
     thick_line((x, y), (x - 8, y - 34), 9, CORAL)
 
 # ---------- vignette-ish warm border ----------
